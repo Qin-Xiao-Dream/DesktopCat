@@ -1,0 +1,11 @@
+work/
+*.exe
+*.zip
+*.log
+.vs/
+*.user
+*.tmp
+name.txt
+options.txt
+bin/
+obj/
