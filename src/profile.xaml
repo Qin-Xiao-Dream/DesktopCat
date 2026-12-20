@@ -1,0 +1,25 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="桌面猫" Background="White" Foreground="#27303A" ResizeMode="NoResize" WindowStartupLocation="CenterScreen" Width="348" SizeToContent="Height" FontFamily="Microsoft YaHei UI" FontSize="14">
+<Window.Resources>
+<Style TargetType="TextBox"><Setter Property="BorderBrush" Value="#D2D9E1"/><Setter Property="Padding" Value="7,5"/><Setter Property="VerticalContentAlignment" Value="Center"/></Style>
+<Style TargetType="Label"><Setter Property="VerticalAlignment" Value="Center"/><Setter Property="Padding" Value="0"/></Style>
+</Window.Resources>
+<StackPanel Margin="26,12,26,24">
+<Image Name="Portrait" Width="96" Height="104" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+<TextBlock Name="Heading" Text="给猫咪取个名字" HorizontalAlignment="Center" FontWeight="SemiBold" FontSize="19"/>
+<TextBlock Name="Welcome" TextAlignment="Center" FontSize="13" Foreground="#465665" LineHeight="22" TextWrapping="Wrap" Margin="0,10,0,4">你放歌时，我会跟着打拍子。<LineBreak/>你专注时，我会提醒你按时休息。<LineBreak/>偶尔逗逗我，慢慢发现我的小习惯吧。</TextBlock>
+<TextBlock Name="Hint" Text="以后可以在设置里改名" Foreground="#697582" HorizontalAlignment="Center" Margin="0,5,0,3" FontSize="12"/>
+<Grid Margin="0,16,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="58"/><ColumnDefinition/></Grid.ColumnDefinitions><Label Content="名字" Target="{Binding ElementName=Nickname}"/><TextBox Grid.Column="1" Name="Nickname" MaxLength="20"/></Grid>
+<StackPanel Name="More" Visibility="Collapsed">
+<CheckBox Name="Resident" Content="常驻桌面" Margin="0,16,0,0" VerticalContentAlignment="Center" Cursor="Hand"/>
+<TextBlock Margin="19,4,0,2" FontSize="12" Foreground="#697582" TextWrapping="Wrap">不听歌、不开番茄钟时，猫咪也会留在桌面。</TextBlock>
+<Grid Margin="0,12,0,0"><Label Content="专注时长（分钟）"/><TextBox Name="FocusMinutes" HorizontalAlignment="Right" Width="72" MaxLength="3"/></Grid>
+<Grid Margin="0,12,0,0"><Label Content="休息时长（分钟）"/><TextBox Name="BreakMinutes" HorizontalAlignment="Right" Width="72" MaxLength="3"/></Grid>
+<Grid Margin="0,12,0,0"><Label Content="入睡秒数（0 关闭）"/><TextBox Name="SleepSeconds" HorizontalAlignment="Right" Width="72" MaxLength="4"/></Grid>
+</StackPanel>
+<TextBlock Name="Warning" Foreground="#A64C34" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed" FontSize="12"/>
+<Button Name="Accept" Content="开始陪伴" Height="36" IsDefault="True" Margin="0,20,0,0" Background="#E8EFF4" BorderThickness="0" Cursor="Hand"/>
+</StackPanel></Window>
+
+
+
+

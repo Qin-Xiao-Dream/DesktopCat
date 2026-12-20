@@ -1,0 +1,57 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="桌面猫" WindowStyle="None" AllowsTransparency="True" Background="{x:Null}" ShowInTaskbar="False" ShowActivated="False" Topmost="True" ResizeMode="NoResize" SizeToContent="WidthAndHeight" FontFamily="Microsoft YaHei UI" FontSize="13" Foreground="#232932" UseLayoutRounding="True">
+<Window.Resources>
+<Style TargetType="Button">
+<Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="#252B32"/><Setter Property="Width" Value="34"/><Setter Property="Height" Value="34"/><Setter Property="Cursor" Value="Hand"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+<Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="24"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+<ControlTemplate.Triggers>
+<Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#160E2038"/></Trigger>
+<Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="#768899"/><Setter TargetName="b" Property="BorderThickness" Value="1"/></Trigger>
+<Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Opacity" Value=".52"/></Trigger>
+<Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value=".24"/></Trigger>
+</ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+</Style>
+<Style x:Key="line" TargetType="Path"><Setter Property="Stroke" Value="#384350"/><Setter Property="StrokeThickness" Value="1.55"/><Setter Property="StrokeLineJoin" Value="Round"/><Setter Property="StrokeStartLineCap" Value="Round"/><Setter Property="StrokeEndLineCap" Value="Round"/></Style>
+<Style x:Key="glass" TargetType="Border"><Setter Property="Background" Value="#EBFFFFFF"/><Setter Property="CornerRadius" Value="18"/><Setter Property="BorderBrush" Value="#240D1A2E"/><Setter Property="BorderThickness" Value="1"/><Setter Property="Effect"><Setter.Value><DropShadowEffect ShadowDepth="2" BlurRadius="10" Opacity=".16" Color="#182636"/></Setter.Value></Setter></Style>
+</Window.Resources>
+<StackPanel Width="264">
+<Border Name="Card" Style="{StaticResource glass}" Margin="9,9,9,0" Padding="12,8,12,12" Visibility="Collapsed">
+<StackPanel>
+<Grid Height="32">
+<StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+<Button Name="MusicTab" ToolTip="音乐" AutomationProperties.Name="音乐" Height="30" Width="36"><Canvas Width="20" Height="20"><Path Style="{StaticResource line}" Data="M7,14.5 V5 L17,3 V12.5 M7,8 L17,6"/><Ellipse Canvas.Left="1" Canvas.Top="12" Width="6.8" Height="5.5" Fill="#384350"/><Ellipse Canvas.Left="11" Canvas.Top="10" Width="6.8" Height="5.5" Fill="#384350"/></Canvas></Button>
+<Button Name="TimerTab" ToolTip="番茄钟" AutomationProperties.Name="番茄钟" Height="30" Width="36"><Canvas Width="20" Height="20"><Ellipse Canvas.Left="3" Canvas.Top="4.5" Width="14" Height="14" Stroke="#384350" StrokeThickness="1.5"/><Path Style="{StaticResource line}" Data="M8,1.5 H12 M10,1.5 V4 M10,11.5 L13,8 M15,6 L17,4"/></Canvas></Button>
+</StackPanel>
+<Button Name="Settings" ToolTip="设置" AutomationProperties.Name="设置" HorizontalAlignment="Right" Height="30" Width="30"><Canvas Width="18" Height="18"><Path Style="{StaticResource line}" Data="M2,5 H5 M9,5 H16 M2,13 H9 M13,13 H16 M5,5 A2,2 0 1 1 9,5 A2,2 0 1 1 5,5 M9,13 A2,2 0 1 1 13,13 A2,2 0 1 1 9,13"/></Canvas></Button>
+</Grid>
+<StackPanel Name="Music" Margin="0,7,0,0">
+<TextBlock Name="Track" FontSize="15" FontWeight="SemiBold" TextAlignment="Center" TextTrimming="CharacterEllipsis" Margin="2,0,2,3"/>
+<TextBlock Name="Source" Foreground="#606A75" FontSize="12" TextAlignment="Center" TextTrimming="CharacterEllipsis"/>
+<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,8,0,0">
+<Button Name="Prev" ToolTip="上一首" AutomationProperties.Name="上一首"><Canvas Width="18" Height="18"><Path Fill="#303742" Data="M2,3 H4 V15 H2 Z M15,3 Q16,2 16,4 V14 Q16,16 15,15 L6,9.8 Q5,9 6,8.2 Z"/></Canvas></Button>
+<Button Name="Toggle" Margin="18,0" Width="40" Height="40" Background="#100D2137"><Canvas Width="20" Height="20"><Path Name="PlayIcon" Fill="#202833" Data="M5,3 Q5,1 7,2 L18,9 Q19.5,10 18,11 L7,18 Q5,19 5,17 Z"/><Path Name="PauseIcon" Fill="#202833" Data="M4,2 H8 V18 H4 Z M12,2 H16 V18 H12 Z"/></Canvas></Button>
+<Button Name="Next" ToolTip="下一首" AutomationProperties.Name="下一首"><Canvas Width="18" Height="18"><Path Fill="#303742" Data="M16,3 H14 V15 H16 Z M3,3 Q2,2 2,4 V14 Q2,16 3,15 L12,9.8 Q13,9 12,8.2 Z"/></Canvas></Button>
+</StackPanel>
+</StackPanel>
+<StackPanel Name="Timer" Visibility="Collapsed" Margin="0,3,0,0">
+<TextBlock Name="Stage" TextAlignment="Center" FontSize="12" Foreground="#576370"/>
+<TextBlock Name="Time" FontFamily="Segoe UI Semilight" FontSize="38" TextAlignment="Center" Margin="0,-4,0,4"/>
+<StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+<Button Name="Action" Width="100" Height="36" Background="#120D2137"><Grid>
+<TextBlock Name="StartLabel" VerticalAlignment="Center"/>
+<Canvas Name="TimerSymbol" Width="18" Height="18">
+<Path Name="Resume" Fill="#202833" Data="M4,3 Q4,1 6,2 L16,8 Q17.5,9 16,10 L6,16 Q4,17 4,15 Z"/>
+<Path Name="Hold" Fill="#202833" Data="M3,2 H7 V16 H3 Z M11,2 H15 V16 H11 Z"/>
+</Canvas></Grid></Button>
+<Button Name="Cancel" ToolTip="结束计时" AutomationProperties.Name="结束计时" Margin="14,0,0,0"><Border Background="#505B66" Width="12" Height="12" CornerRadius="2"/></Button>
+</StackPanel>
+</StackPanel>
+<TextBlock Name="LaunchHint" Visibility="Collapsed" Foreground="#546474" TextAlignment="Center" FontSize="12" LineHeight="18" Margin="0,9,0,0">点击别处后，我会回到托盘。<LineBreak/>点托盘猫头像或再打开程序就能找到我。</TextBlock>
+<TextBlock Name="Notice" Foreground="#99471B" TextWrapping="Wrap" TextAlignment="Center" Margin="0,5,0,0"/>
+</StackPanel></Border>
+<Grid Height="128" Width="150" HorizontalAlignment="Right" Background="Transparent" Name="Pet" Cursor="Hand">
+<Image VerticalAlignment="Top" Name="Cat" Stretch="Fill" Width="96" Height="104" RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+<TextBlock Name="Note" HorizontalAlignment="Right" VerticalAlignment="Top" FontSize="21" FontWeight="Bold" Foreground="White" Margin="0,0,15,0"><TextBlock.Effect><DropShadowEffect Color="#15283B" BlurRadius="3" ShadowDepth="1"/></TextBlock.Effect></TextBlock>
+<Border Name="Badge" Style="{StaticResource glass}" Padding="11,3" VerticalAlignment="Bottom" HorizontalAlignment="Center" ToolTip="打开番茄钟"><TextBlock Name="Clock" FontWeight="SemiBold" FontSize="12"/></Border>
+</Grid>
+</StackPanel></Window>
